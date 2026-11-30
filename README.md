@@ -1,818 +1,1255 @@
-# Sistema Inteligente de Gestão de Estoque com Análise de Dados e Apoio à Reposição
 
-Projeto acadêmico desenvolvido no curso de Análise e Desenvolvimento de Sistemas – UNIBALSAS, integrando desenvolvimento web, análise de dados, banco de dados e técnicas de aprendizado de máquina para apoiar a gestão de estoque.
+# 🌱 Da Roça Inteligente – AgroEstoque
 
----
 
-## Sobre o projeto
+Projeto acadêmico desenvolvido no curso de Análise e Desenvolvimento de Sistemas do Centro Universitário de Balsas – UNIBALSAS, integrando conhecimentos de Programação para Web, Inteligência Artificial, Big Data e Ciência de Dados e Design de Interação.
 
-O **Da Roça Inteligente – AgroEstoque** é um sistema web desenvolvido para auxiliar a empresa Da Roça – Agropecuária & Pet no acompanhamento do estoque e na identificação de produtos que possam necessitar de reposição.
+O Da Roça Inteligente – AgroEstoque foi desenvolvido para auxiliar a empresa Da Roça – Agropecuária & Pet na gestão de estoque, no acompanhamento das vendas e no planejamento de reposição de mercadorias, utilizando tecnologias web, análise de dados e Inteligência Artificial.
 
-A proposta surgiu a partir da identificação de dificuldades relacionadas à análise das informações de vendas, ao acompanhamento dos produtos e ao planejamento de compras.
-
-Embora a empresa já utilize um sistema para registrar automaticamente as entradas e saídas de mercadorias, ainda existem atividades que dependem de consultas e análises realizadas pelos responsáveis.
-
-Nesse contexto, o AgroEstoque propõe utilizar dados de produtos, movimentações e vendas para gerar indicadores, alertas e recomendações que auxiliem o processo de tomada de decisão.
-
-O sistema foi desenvolvido em Python, utilizando Flask no back-end, SQLite para persistência dos dados e tecnologias web na construção da interface.
-
-## Problema identificado
-
-A partir do levantamento realizado no contexto da Da Roça – Agropecuária & Pet, foi identificado que o principal desafio não é a ausência de um sistema de controle, mas a dificuldade de utilizar as informações disponíveis para antecipar necessidades de reposição.
-
-Entre os pontos identificados estão:
-
-- Dificuldade para identificar antecipadamente produtos que precisam ser repostos;
-- Necessidade de verificar o sistema para localizar produtos próximos de acabar;
-- Dificuldade para identificar rapidamente os produtos com maior saída;
-- Aproveitamento limitado do histórico de vendas no planejamento de compras;
-- Necessidade de melhorar a comunicação relacionada ao acompanhamento do estoque.
-
-Diante disso, o projeto busca responder à seguinte questão:
-
-**Como utilizar Inteligência Artificial e análise de dados para melhorar o controle de estoque e auxiliar nas decisões de pedido de produtos?**
-
-## Proposta e MVP
-
-O MVP do AgroEstoque consiste em uma aplicação web que reúne informações de produtos, estoque e movimentações, oferecendo recursos para acompanhamento e análise.
-
-Entre as funcionalidades implementadas ou previstas no projeto estão:
-
-- Cadastro, edição e consulta de produtos;
-- Acompanhamento das quantidades disponíveis em estoque;
-- Registro de entradas e saídas;
-- Consulta do histórico de movimentações;
-- Análise dos dados de vendas;
-- Identificação de produtos com maior saída;
-- Identificação de produtos com estoque baixo;
-- Geração de alertas de necessidade de reposição;
-- Cálculo de estimativas de demanda;
-- Recomendações de quantidades para solicitação;
-- Apresentação de justificativas para apoiar a decisão do gestor;
-- Dashboard com indicadores operacionais.
-
-As recomendações funcionam como apoio à decisão, cabendo ao gestor avaliar e decidir sobre cada sugestão.
-
-## Base de dados
-
-Foi selecionado o **Retail Store Inventory Forecasting Dataset**, disponibilizado na plataforma Kaggle.
-
-A base utilizada possui 73.100 registros e 15 variáveis, relacionadas a produtos, estoque, vendas, demanda, preços, descontos, promoções e outros fatores.
-
-A base foi utilizada para atividades acadêmicas de preparação, análise exploratória e estudo do comportamento da demanda.
-
-Sua utilização contribuiu para compreender as informações disponíveis e desenvolver abordagens de análise aplicadas ao projeto.
-
-É importante destacar que se trata de uma base sintética, utilizada para fins acadêmicos, não representando integralmente o comportamento comercial real da empresa Da Roça.
 
 ---
 
-## TED 01 — Identificação do problema e seleção da base
+# 1. Links de acesso
 
-Na primeira etapa foram realizadas atividades de identificação e planejamento da solução.
-
-As principais atividades foram:
-
-- Definição do problema;
-- Identificação do público-alvo;
-- Definição da proposta de solução;
-- Construção do planejamento inicial do MVP;
-- Pesquisa e seleção da base de dados;
-- Descrição das principais variáveis;
-- Análise preliminar da qualidade dos dados;
-- Identificação das limitações da base;
-- Relação entre os dados selecionados e o problema do projeto;
-- Elaboração do Lean Canvas.
-
-A etapa estabeleceu a relação entre a necessidade identificada no contexto empresarial e a proposta de desenvolvimento do sistema.
-
-Os documentos referentes ao TED 01 estão disponíveis na pasta `docs/`.
-
-## TED 02 — Limpeza, saneamento e análise exploratória
-
-Na segunda etapa foi realizado o processo de preparação e compreensão dos dados selecionados.
-
-As principais atividades foram:
-
-- Carregamento e inspeção da base;
-- Verificação dos tipos de dados;
-- Identificação de valores ausentes;
-- Identificação de registros duplicados;
-- Análise de valores inconsistentes ou inválidos;
-- Investigação de possíveis valores extremos;
-- Tratamento e preparação dos dados;
-- Geração de estatísticas descritivas;
-- Análise da distribuição das principais variáveis;
-- Investigação das relações entre variáveis;
-- Geração de gráficos;
-- Interpretação dos resultados;
-- Relação dos resultados com o problema e o MVP.
-
-### Principais resultados
-
-A análise foi realizada sobre 73.100 registros, com os seguintes resultados:
-
-| Verificação | Resultado |
-|---|---:|
-| Registros analisados | 73.100 |
-| Variáveis | 15 |
-| Valores ausentes | 0 |
-| Registros totalmente duplicados | 0 |
-| Valores negativos em `Demand Forecast` | 673 |
-
-Foram identificados 673 valores negativos na variável `Demand Forecast`.
-
-Como essa variável representa uma quantidade prevista de demanda, os valores negativos foram considerados inconsistentes para o contexto do projeto e ajustados para zero na versão processada da base.
-
-Os possíveis valores extremos foram analisados antes de qualquer decisão de tratamento, evitando exclusões automáticas sem justificativa.
-
-Os documentos, análises e materiais dessa etapa estão organizados na pasta `docs/` e nos diretórios destinados a dados e notebooks.
-
-## TED 03 — Modelagem Preditiva e Machine Learning
-
-Na terceira etapa foi desenvolvido um estudo de modelagem preditiva com o objetivo de utilizar técnicas de aprendizado de máquina para estimar a quantidade de unidades vendidas no dia seguinte.
-
-A proposta foi ampliar as análises realizadas no TED 02, utilizando o histórico de vendas e outras informações disponíveis na base para avaliar a capacidade de previsão de um modelo computacional.
-
-### Objetivo do modelo
-
-O modelo tem como objetivo prever a variável `Units Sold`, representando a quantidade de unidades vendidas, considerando informações históricas de cada combinação de loja e produto.
-
-A previsão pode contribuir futuramente para o planejamento de estoque e para a identificação de possíveis necessidades de reposição.
-
-### Preparação dos dados e variáveis
-
-Foram utilizadas informações históricas de vendas, identificadores de loja e produto, além de variáveis temporais.
-
-Também foram criadas variáveis derivadas do histórico, como valores de vendas de períodos anteriores, permitindo que o modelo considerasse o comportamento passado.
-
-A variável `Demand Forecast` foi excluída das variáveis de entrada para evitar possível vazamento de informação (*data leakage*), devido à sua forte correlação com `Units Sold`.
-
-### Modelo utilizado
-
-Foi utilizado o algoritmo **Random Forest Regressor**, uma técnica de aprendizado de máquina baseada na combinação de várias árvores de decisão.
-
-O modelo foi escolhido para realizar uma tarefa de regressão, pois o objetivo é estimar um valor numérico correspondente à quantidade de unidades vendidas.
-
-### Treinamento e avaliação
-
-A divisão dos dados foi realizada respeitando a ordem cronológica, utilizando 80% dos registros para treinamento e 20% para teste.
-
-Essa estratégia permite avaliar o modelo utilizando registros posteriores aos empregados durante o treinamento, aproximando a avaliação de uma situação de previsão temporal.
-
-Também foi utilizado um modelo de referência (*baseline*), baseado nas vendas do dia anterior, para comparar o desempenho do Random Forest.
-
-### Métricas de avaliação
-
-Foram utilizadas três métricas principais:
-
-- **MAE (Erro Absoluto Médio):** mede a média dos erros absolutos entre os valores previstos e reais.
-- **RMSE (Raiz do Erro Quadrático Médio):** atribui maior peso aos erros de maior magnitude.
-- **R² (Coeficiente de Determinação):** indica quanto da variação dos valores reais é explicada pelo modelo.
-
-### Resultados obtidos
-
-Os resultados obtidos durante a execução do notebook foram:
-
-| Métrica | Random Forest | Baseline |
-|---|---:|---:|
-| MAE | 89,8715 | 119,7515 |
-| RMSE | 109,0583 | 153,5053 |
-| R² | -0,0151 | -1,0111 |
-
-O modelo Random Forest apresentou resultados melhores que o baseline nas métricas MAE e RMSE.
-
-Em comparação com o modelo de referência, houve redução aproximada de 25% no MAE e de 29% no RMSE.
-
-Entretanto, o valor negativo de R² demonstra que o modelo ainda apresenta limitações na explicação da variação dos dados de teste.
-
-Portanto, apesar da melhora em relação ao baseline, os resultados indicam que a capacidade preditiva ainda precisa ser aprimorada.
-
-### Limitações e considerações
-
-Os resultados devem ser interpretados considerando as características da base utilizada.
-
-Entre as principais limitações estão:
-
-- Utilização de dados sintéticos;
-- Ausência de validação com o histórico real de vendas da empresa;
-- Desempenho preditivo ainda limitado;
-- Necessidade de testar outros algoritmos e configurações;
-- Necessidade de avaliar o comportamento do modelo em diferentes produtos e lojas.
-
-O modelo desenvolvido representa um estudo acadêmico de previsão de vendas e não deve ser considerado, nesta etapa, uma ferramenta validada para decisões reais de compra ou reposição.
-
-### Arquivos e materiais do TED 03
-
-Os materiais relacionados à modelagem preditiva estão organizados nos seguintes arquivos:
-
-- `notebooks/TED03/TED03_Modelagem_Da_Roca.ipynb` — notebook com preparação, treinamento e avaliação do modelo;
-- `TED03_metricas.csv` — resultados das métricas de avaliação;
-- `TED03_previsoes_teste.csv` — valores reais e previstos no conjunto de teste;
-- `TED03_real_vs_previsto.png` — gráfico de comparação entre valores reais e previstos;
-- `TED03_distribuicao_erros.png` — gráfico da distribuição dos erros;
-- `TED03_modelo_random_forest.joblib` — modelo treinado e salvo.
-
-A etapa permitiu aplicar conceitos de aprendizado de máquina ao contexto do projeto, comparar resultados com uma referência simples e identificar pontos que precisam ser aprimorados em trabalhos futuros.
-
----
-
-## TED 04 — Implementação do back-end, integração e evolução da aplicação
-
-Durante a evolução do projeto, o protótipo visual foi transformado em uma aplicação web funcional.
-
-O back-end desenvolvido em Flask implementa as regras de negócio, a persistência em banco de dados, a autenticação, a autorização e uma API REST documentada. A interface utiliza HTML, CSS e JavaScript para interagir com os serviços disponibilizados pela aplicação.
-
-### Mudança tecnológica em relação ao planejamento inicial
-
-O planejamento das primeiras etapas considerava a utilização do Django. Durante a evolução do projeto, a equipe adotou o Flask para implementar o back-end.
-
-A mudança foi realizada considerando a estrutura da aplicação, a organização dos componentes e a simplicidade de execução e manutenção do projeto.
-
-A implementação atual utiliza Flask, não Django.
-
-## Funcionalidades
-
-- **Autenticação:** acesso por e-mail e senha, com token assinado do tipo Bearer, validade de oito horas, senhas protegidas com hash PBKDF2-SHA256 e bloqueio temporário após cinco tentativas inválidas;
-- **Autorização por perfil:** controle de permissões para `OPERADOR`, `GESTOR` e `ADMINISTRADOR`, incluindo gerenciamento de usuários pelo administrador;
-- **Produtos:** cadastro, edição, desativação lógica, pesquisa sem distinção de acentos, filtros por situação e paginação;
-- **Movimentações de estoque:** registro de entradas e saídas, atualização atômica do saldo, bloqueio de saídas acima da quantidade disponível e histórico imutável, protegido também por gatilhos no banco;
-- **Recomendações de reposição:** estimativa de demanda por média ponderada, cobertura em dias, ponto de pedido, quantidade sugerida e justificativa em português;
-- **Decisão do gestor:** possibilidade de aceitar ou ignorar recomendações;
-- **Dashboard:** indicadores de produtos, estoque baixo, vendas e faturamento do mês, saídas dos últimos sete dias, produtos mais vendidos e itens que bloqueiam ações;
-- **Fornecedores e categorias:** organização de cadastros e utilização do prazo de entrega do fornecedor nas estimativas;
-- **Documentação da API:** Swagger UI e especificação OpenAPI;
-- **Integração com Postman:** coleção para testes das rotas;
-- **Importação de dados:** recurso para importar a base utilizada no TED 02 para o banco de dados.
-
----
-
-## Arquitetura do sistema
-
-A aplicação utiliza uma arquitetura organizada em camadas, separando a interface, a API, os serviços, o motor de análise e a persistência dos dados.
-
-```text
-Navegador (HTML/CSS/JS)
-          |
-          | HTTP/JSON + Bearer Token
-          v
-Flask — Blueprint / API
-          |
-          +------ agroestoque/api.py
-          |
-          +------ agroestoque/auth.py
-          |
-          +------ agroestoque/validacao.py
-          |
-          v
-Regras de negócio
-          |
-          +------ agroestoque/servicos.py
-          |
-          v
-Motor de análise
-          |
-          +------ agroestoque/analise.py
-          |
-          v
-Persistência
-          |
-          +------ agroestoque/db.py
-          |
-          v
-SQLite
-instance/agroestoque.sqlite3
-```
-
-### Organização das camadas
-
-| Camada | Arquivos | Responsabilidade |
-|---|---|---|
-| Interface | `agroestoque/templates`, `agroestoque/static` | Interface da aplicação |
-| API | `api.py`, `auth.py`, `validacao.py`, `erros.py` | Rotas, autenticação, autorização e validações |
-| Serviços | `servicos.py` | Regras de negócio e transações |
-| Análise | `analise.py` | Estimativa de demanda e classificação de risco |
-| Persistência | `database/schema.sql`, `db.py` | Estrutura, consultas e operações no banco |
-
-A separação das responsabilidades facilita a manutenção, a organização do código e a evolução do sistema.
-
-## Modelo de dados
-
-O modelo de dados organiza as relações entre categorias, produtos, fornecedores, movimentações, usuários e recomendações.
-
-Principais relacionamentos:
-
-```text
-categoria 1 ─── N produto
-fornecedor 1 ── N produto
-produto 1 ───── N movimentacao
-usuario 1 ───── N movimentacao
-produto 1 ───── N recomendacao
-```
-
-O script responsável pela estrutura do banco está em:
-
-`database/schema.sql`
-
-As consultas auxiliares para auditoria estão em:
-
-`database/consultas_uteis.sql`
-
-Os dados são armazenados em UTC e os valores financeiros são registrados em centavos, utilizando números inteiros para evitar erros de arredondamento.
-
-## Regras de negócio principais
-
-O sistema possui regras destinadas a preservar a consistência das informações e garantir o funcionamento adequado das operações.
-
-1. O saldo do produto é alterado por meio de movimentações, e não por edição direta;
-2. Uma saída não pode ultrapassar o saldo disponível;
-3. O motivo da movimentação precisa ser compatível com seu tipo;
-4. Produtos inativos não podem receber movimentações;
-5. A desativação de produtos é lógica, preservando o histórico;
-6. As movimentações são imutáveis; revisões devem ser realizadas por novas movimentações;
-7. A classificação de risco considera o saldo, o estoque mínimo, a cobertura e o prazo de entrega;
-8. A demanda diária prevista considera a média ponderada das vendas dos últimos 14 e 30 dias;
-9. A quantidade sugerida considera a demanda estimada, o prazo de entrega, uma margem adicional de 15 dias, o estoque mínimo e o saldo disponível.
-
-## Critérios de classificação de risco
-
-| Classificação | Critério |
+| Recurso | Acesso |
 |---|---|
-| Crítico | Sem estoque, saldo menor ou igual ao estoque mínimo ou cobertura inferior ao prazo de entrega |
-| Atenção | Saldo menor ou igual a 1,5 vez o estoque mínimo ou menor ou igual ao ponto de pedido |
-
-## Cálculo da demanda prevista
-
-A estimativa da demanda diária utiliza:
-
-- 60% da média de vendas dos últimos 14 dias;
-- 40% da média de vendas dos últimos 30 dias.
-
-A fórmula conceitual é:
-
-```text
-Demanda diária prevista =
-(0,60 × média de vendas de 14 dias)
-+
-(0,40 × média de vendas de 30 dias)
-```
-
-## Cálculo da quantidade sugerida
-
-```text
-Quantidade sugerida =
-Demanda diária prevista × (prazo de entrega + 15 dias)
-+ estoque mínimo
-− saldo disponível
-```
-
-A recomendação funciona como uma referência para o planejamento de compras. A decisão final permanece com o gestor.
-
-## Perfis de acesso
-
-O AgroEstoque possui três perfis de usuário, com permissões específicas.
-
-| Ação | Operador | Gestor | Administrador |
-|---|:---:|:---:|:---:|
-| Consultar produtos | ✔ | ✔ | ✔ |
-| Visualizar painel | ✔ | ✔ | ✔ |
-| Consultar movimentações | ✔ | ✔ | ✔ |
-| Consultar categorias | ✔ | ✔ | ✔ |
-| Registrar movimentações | ✔ | ✔ | ✔ |
-| Cadastrar e editar produtos | ✖ | ✔ | ✔ |
-| Gerenciar categorias e fornecedores | ✖ | ✔ | ✔ |
-| Gerar análises e recomendações | ✖ | ✔ | ✔ |
-| Aceitar ou ignorar recomendações | ✖ | ✔ | ✔ |
-| Gerenciar usuários | ✖ | ✖ | ✔ |
+| Aplicação publicada | [Acessar AgroEstoque](https://sistema-agroestoque.onrender.com/) |
+| Repositório GitHub | [Código-fonte](https://github.com/pedroigor-instaplayer/sistema-agroestoque) |
+| Protótipo interativo | [Acessar Figma](https://www.figma.com/proto/s8pbgaIBP1MINQPgiAp9CO/Semt%C3%ADtulo?node-id=01&t=NqTJh6PPulvGkXlL-1) |
+| Documentação da API | [Swagger UI](https://sistema-agroestoque.onrender.com/api-docs) |
+| Documentação acadêmica | [Acessar documentos](docs/) |
+| Especificação OpenAPI | [Visualizar OpenAPI](docs/api/openapi.yaml) |
+| Coleção Postman | [Acessar coleção](docs/api/AgroEstoque.postman_collection.json) |
 
 ---
 
-## Como executar em localhost
+# 2. Usuários de demonstração
 
-### Requisitos
+Para facilitar a avaliação acadêmica e os testes das funcionalidades, o sistema disponibiliza três perfis de usuários de demonstração após a execução do comando `seed-demo`.
 
-- Python 3.10 ou superior;
-- Git;
-- Terminal ou PowerShell;
-- Navegador.
-
-### 1. Clonar o repositório
-
-```bash
-git clone https://github.com/pedroigor-instaplayer/sistema-agroestoque.git
-```
-
-### 2. Entrar na pasta do projeto
-
-```bash
-cd sistema-agroestoque
-```
-
-### 3. Criar o ambiente virtual
-
-```bash
-python -m venv .venv
-```
-
-### 4. Ativar o ambiente virtual
-
-Windows — PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Linux ou macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-### 5. Instalar as dependências
-
-```bash
-pip install -r requirements.txt
-```
-
-### 6. Inicializar o banco (somente quando necessário)
-
-```bash
-python -m flask --app agroestoque init-db
-```
-
-**Atenção:** quem já possui o banco `instance/agroestoque.sqlite3` deve preservar esse arquivo e seu backup. Não execute comandos de limpeza nem recarregue dados de demonstração em um banco com registros importantes. O comando `seed-demo` é destinado à preparação de uma instalação de demonstração separada.
-
-### 7. Iniciar o servidor
-
-```powershell
-python -m flask --app agroestoque run --host=127.0.0.1 --port=8000 --no-debugger --no-reload
-```
-
-### 8. Acessar o sistema
-
-Abra o navegador e acesse:
-
-[http://127.0.0.1:8000/](http://127.0.0.1:8000/)
-
-O servidor precisa permanecer em execução enquanto a aplicação estiver sendo utilizada.
-
-### Usuários de demonstração
+**Senha padrão de demonstração:** `Agro@2026`
 
 | E-mail | Perfil |
 |---|---|
 | `gestor@daroca.com.br` | Gestor |
 | `operador@daroca.com.br` | Operador |
-| `admin@daroca.com.br` | Administrador |
+| `admin@daroca.com.br` | Administrador — possui acesso à aba **Usuários** |
 
-A conta de administrador possui acesso à funcionalidade de gerenciamento de usuários.
+# 2.1 Funcionalidades por perfil
 
-> Atenção: as credenciais são destinadas exclusivamente à demonstração acadêmica. Não utilize uma senha padrão em um ambiente de produção.
-
-O banco SQLite é criado quando necessário:
-
-`instance/agroestoque.sqlite3`
-
-Importante: o comando `seed-demo` carrega os dados de demonstração. A opção `--limpar` deve ser utilizada somente quando houver intenção de limpar os dados existentes. Antes de qualquer operação de limpeza, faça uma cópia de segurança do banco.
-
-## Comandos
-
-| Comando | Finalidade |
+| Perfil | Principais responsabilidades |
 |---|---|
-| `flask --app agroestoque init-db` | Cria as tabelas, caso ainda não existam |
-| `flask --app agroestoque seed-demo` | Carrega os dados de demonstração |
-| `flask --app agroestoque seed-demo --limpar` | **Destrutivo:** pode limpar dados anteriores; não utilizar no banco de trabalho |
-| `flask --app agroestoque criar-usuario` | Cria um usuário informando nome, e-mail, perfil e senha |
-| `flask --app agroestoque importar-base --dias 90 --loja S001` | Importa a base do TED 02 |
+| Gestor | Gerenciar produtos, acompanhar indicadores e analisar recomendações. |
+| Operador | Consultar produtos, registrar movimentações e realizar operações de estoque. |
+| Administrador | Administrar o sistema, gerenciar usuários e acessar funcionalidades administrativas. |
 
-Para consultar as opções adicionais de cada comando, utilize a opção `--help` disponibilizada pelo Flask.
+# 2.2 Alterar a senha de demonstração
 
-Na base importada, o estoque cobre poucos dias de venda, característica da base sintética utilizada. Por esse motivo, diversos produtos podem aparecer classificados como críticos. Esse comportamento deve ser interpretado considerando as características dos dados utilizados.
-
-## Testes automatizados
-
-O projeto possui testes automatizados organizados no diretório `tests/`.
-
-Para executar os testes:
+Para personalizar a senha durante a geração dos dados de demonstração:
 
 ```bash
-python -m pytest -v
+flask --app agroestoque seed-demo --senha "SuaNovaSenha"
 ```
 
-Na verificação local de 23/11/2026, foram **121 testes aprovados** com `python -m pytest -v`, relacionados a:
+# 2.3 Orientações para avaliação
 
-- Motor de análise;
-- Autenticação;
-- Autorização por perfil;
-- Validações;
-- Consistência de estoque;
-- Recomendações;
-- Painel;
-- Segurança;
-- Cadastro por foto com IA e integrações (com dependências externas simuladas nos testes).
+Os usuários de demonstração permitem avaliar:
 
-Os testes auxiliaram na verificação das regras de negócio e na identificação de falhas durante a evolução da aplicação.
+- Autenticação e autorização.
+- Controle de permissões por perfil.
+- Indicadores do dashboard.
+- Cadastro e consulta de produtos.
+- Cadastro por fotografia com Inteligência Artificial.
+- Movimentações de estoque.
+- Recomendações de reposição.
+- Gerenciamento de usuários pelo administrador.
 
-## Documentação da API
+> **Atenção:** essas credenciais são destinadas exclusivamente a ambientes de demonstração com dados fictícios. Não devem ser utilizadas em ambientes com dados reais da empresa. O acesso online depende da existência dessas contas no ambiente publicado.
 
-A aplicação disponibiliza uma API REST para comunicação entre a interface e o back-end.
+---
 
-A documentação interativa pode ser acessada pelo endereço:
+# 3. Sobre o projeto
 
-[http://127.0.0.1:8000/api-docs](http://127.0.0.1:8000/api-docs)
+O Da Roça Inteligente – AgroEstoque é uma aplicação web desenvolvida para facilitar o gerenciamento de estoque e auxiliar na tomada de decisões relacionadas à reposição de mercadorias.
 
-A interface Swagger UI é fornecida por CDN e precisa de conexão com a internet.
+A solução reúne informações sobre produtos, movimentações, vendas, fornecedores e recomendações em uma única plataforma, permitindo que os responsáveis pela empresa acompanhem a situação do estoque de maneira organizada.
 
-### Arquivos de documentação
+O sistema também incorpora recursos de Inteligência Artificial para auxiliar na identificação e no cadastro de produtos por fotografia, contribuindo para a redução de atividades manuais.
 
-- OpenAPI: `docs/api/openapi.yaml`
-- Coleção Postman: `docs/api/AgroEstoque.postman_collection.json`
+O projeto foi desenvolvido de maneira incremental, passando pelas etapas de levantamento de requisitos, prototipação, implementação, integração, testes, validação e publicação.
 
-A coleção pode ser importada no Postman ou Insomnia para executar e testar as rotas da aplicação.
+---
 
-Para regenerar a coleção Postman após alterações no OpenAPI:
+# 4. Problema identificado
 
-```bash
-pip install pyyaml
-python scripts/gerar_postman.py
-```
+Durante o levantamento de informações realizado com a empresa Da Roça – Agropecuária & Pet, foram identificadas dificuldades relacionadas ao acompanhamento das quantidades disponíveis em estoque, à identificação dos produtos com maior saída e ao planejamento antecipado de compras.
 
-## Exemplo de autenticação com cURL
+Embora a empresa utilize o sistema Linkpro, foram identificadas oportunidades de melhoria no acompanhamento preventivo das necessidades de reposição.
 
-```bash
-TOKEN=$(curl -s -X POST http://127.0.0.1:8000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"gestor@daroca.com.br","senha":"SUA_SENHA"}' \
-  | python -c "import sys,json;print(json.load(sys.stdin)['token'])")
-```
+Diante desse cenário, foi proposta uma solução capaz de centralizar informações, apresentar indicadores e oferecer recomendações que auxiliem o gestor na tomada de decisões.
 
-Consulta do dashboard utilizando o token:
+# 4.1 Público-alvo
 
-```bash
-curl -H "Authorization: Bearer $TOKEN" \
-http://127.0.0.1:8000/api/dashboard
-```
+- Proprietários de agropecuárias e pet shops.
+- Gestores administrativos.
+- Responsáveis pelo controle de estoque.
+- Colaboradores responsáveis pelas movimentações.
+- Profissionais responsáveis pelo planejamento de compras.
 
-## Principais rotas da API
+# 4.2 Proposta de valor
 
-| Método e rota | Descrição |
+Oferecer uma solução acessível e organizada para acompanhamento de estoque, identificação de necessidades de reposição e apoio à tomada de decisões, incorporando recursos de análise de dados e Inteligência Artificial.
+
+---
+
+# 5. Objetivos
+
+# 5.1 Objetivo geral
+
+Desenvolver um sistema inteligente de gestão de estoque que auxilie a empresa Da Roça – Agropecuária & Pet no controle de produtos, no acompanhamento das vendas e no planejamento de reposições.
+
+# 5.2 Objetivos específicos
+
+- Centralizar as informações relacionadas ao estoque.
+- Facilitar o cadastro e a consulta de produtos.
+- Registrar entradas e saídas de mercadorias.
+- Identificar produtos com estoque baixo ou crítico.
+- Apresentar indicadores gerenciais.
+- Analisar informações de vendas.
+- Gerar recomendações de reposição.
+- Utilizar Inteligência Artificial no cadastro por fotografia.
+- Desenvolver uma interface responsiva e de fácil utilização.
+- Aplicar técnicas de análise de dados.
+- Validar as funcionalidades por meio de testes.
+
+---
+
+# 6. Produto Mínimo Viável (MVP)
+
+O Produto Mínimo Viável evoluiu de uma proposta inicial e de um protótipo interativo para uma aplicação web funcional, integrando interface, back-end, banco de dados e recursos de Inteligência Artificial.
+
+# 6.1 Principais funcionalidades
+
+| Funcionalidade | Descrição |
 |---|---|
-| `POST /api/auth/login` | Autenticação |
-| `GET /api/auth/me` | Consulta do usuário autenticado |
-| `POST /api/auth/alterar-senha` | Alteração de senha |
-| `GET/POST /api/usuarios` | Consulta e cadastro de usuários |
-| `PATCH /api/usuarios/{id}` | Atualização de usuário |
-| `GET/POST /api/produtos` | Consulta e cadastro de produtos |
-| `GET/PUT/PATCH/DELETE /api/produtos/{id}` | Operações sobre produtos |
-| `GET /api/produtos/{id}/analise` | Análise detalhada da situação |
-| `GET/POST /api/movimentacoes` | Consulta e registro de movimentações |
-| `GET /api/dashboard` | Indicadores do sistema |
-| `GET /api/recomendacoes` | Consulta de recomendações |
-| `POST /api/recomendacoes/gerar` | Geração de recomendações |
-| `POST /api/recomendacoes/{id}/decidir` | Decisão sobre recomendação |
-| `GET/POST /api/categorias` | Consulta e cadastro de categorias |
-| `GET/POST /api/fornecedores` | Consulta e cadastro de fornecedores |
-| `GET/PUT/DELETE /api/fornecedores/{id}` | Operações sobre fornecedores |
-| `GET /api/saude` | Verificação de disponibilidade |
+| Dashboard | Apresentação de indicadores gerenciais. |
+| Produtos | Cadastro, consulta, edição e desativação de produtos. |
+| Cadastro por fotografia | Identificação e cadastro com auxílio de Inteligência Artificial. |
+| Movimentações | Registro de entradas e saídas de mercadorias. |
+| Controle de estoque | Acompanhamento das quantidades disponíveis. |
+| Alertas | Identificação de produtos com estoque baixo ou crítico. |
+| Recomendações | Sugestões de reposição de mercadorias. |
+| Histórico | Consulta das movimentações realizadas. |
+| Análise de vendas | Acompanhamento das vendas e dos produtos com maior saída. |
+| Categorias | Organização dos produtos por classificação. |
+| Fornecedores | Gerenciamento das informações de fornecedores. |
+| Usuários | Controle de usuários e permissões. |
+| Login com Google | Autenticação de contas previamente autorizadas. |
+| API REST | Comunicação entre a interface e o back-end. |
+| Responsividade | Adaptação a diferentes tamanhos de tela. |
 
-Os erros da API seguem um formato padronizado:
+# 6.2 Fluxo principal de utilização
 
-```json
-{
-  "erro": {
-    "codigo": "...",
-    "mensagem": "...",
-    "detalhes": {}
-  }
-}
+```mermaid
+flowchart TD
+    A[Login] --> B[Dashboard]
+    B --> C[Produtos]
+    B --> D[Movimentações]
+    B --> E[Recomendações]
+    B --> F[Administração de usuários]
+    C --> G[Cadastro manual]
+    C --> H[Cadastro por fotografia]
+    D --> I[Entrada de produtos]
+    D --> J[Saída de produtos]
+    E --> K[Análise de reposição]
 ```
 
 ---
 
-## Cadastro por foto com IA e integrações MCP
+# 7. Dashboard gerencial
 
-### Agente de IA: fotografar e cadastrar
+O dashboard apresenta informações que auxiliam no acompanhamento das atividades e na identificação de necessidades relacionadas ao estoque.
 
-Na tela **Produtos**, o botão **📷 Cadastrar por foto** abre a câmera do celular (ou o seletor de arquivos no computador). O agente lê a foto e cadastra o produto na hora: nome com marca e peso, categoria (reaproveita as existentes), unidade, preço *somente se houver etiqueta legível* e código de barras *somente se legível*. Um campo opcional de quantidade lança o estoque inicial.
+| Indicador | Finalidade |
+|---|---|
+| Produtos | Apresentar a quantidade de produtos cadastrados. |
+| Categorias | Acompanhar as categorias disponíveis. |
+| Estoque baixo | Identificar produtos que necessitam de atenção. |
+| Itens críticos | Identificar produtos com maior risco de falta. |
+| Vendas no mês | Acompanhar as unidades vendidas no período. |
+| Faturamento | Apresentar o valor das vendas do mês corrente. |
+| Variação de vendas | Comparar o comportamento das vendas. |
+| Saídas nos últimos 7 dias | Acompanhar as movimentações recentes. |
+| Produtos mais vendidos | Identificar produtos com maior saída. |
+| Recomendações | Auxiliar no planejamento das reposições. |
+
+Os indicadores são calculados a partir das informações registradas no sistema.
+
+---
+
+# 8. Inteligência Artificial
+
+A Inteligência Artificial foi incorporada ao AgroEstoque como ferramenta de apoio à identificação e ao cadastro de produtos por fotografia.
+
+# 8.1 Cadastro de produtos por fotografia
+
+O agente utiliza a API da Anthropic para processar imagens enviadas pelos usuários e identificar informações relacionadas aos produtos.
+
+A funcionalidade busca identificar, quando possível:
+
+- Nome do produto.
+- Marca.
+- Categoria.
+- Peso ou apresentação.
+- Unidade de medida.
+- Código de barras.
+- Preço, quando legível.
+
+O usuário pode utilizar uma fotografia armazenada no dispositivo ou capturar uma imagem utilizando a câmera, conforme os recursos disponíveis no navegador.
+
+# 8.2 Fluxo do agente de Inteligência Artificial
+
+```mermaid
+flowchart TD
+    A[Envio da fotografia] --> B[Validação da imagem]
+    B --> C[Processamento pela API Anthropic]
+    C --> D[Identificação das informações]
+    D --> E[Verificação de duplicidade]
+    E --> F{Produto existente?}
+    F -->|Sim| G[Informar produto existente]
+    F -->|Não| H[Validação dos dados]
+    H --> I[Cadastrar produto]
+    I --> J[Retornar resultado ao usuário]
+```
+
+# 8.3 Regras do agente
+
+- Verificação de duplicidade por nome e código de barras.
+- Validação dos dados antes do cadastro.
+- Limite de 6 MB por fotografia.
+- Limitação de dez fotografias por minuto.
+- Acesso restrito a usuários autenticados.
+- Rejeição de imagens sem produto claramente identificável.
+- Preço definido como R$ 0,00 quando não identificado.
+- Configuração do modelo de IA por variável de ambiente.
+
+As informações identificadas pela Inteligência Artificial devem ser conferidas pelos responsáveis pelo estoque.
+
+# 8.4 Model Context Protocol (MCP)
+
+O projeto disponibiliza um servidor MCP para permitir a comunicação de agentes externos com a API do AgroEstoque.
+
+Arquivo:
+
+[scripts/mcp_agroestoque.py](scripts/mcp_agroestoque.py)
+
+Ferramentas disponibilizadas:
+
+| Ferramenta | Finalidade |
+|---|---|
+| `cadastrar_produto` | Permitir o cadastro de produtos. |
+| `consultar_produto` | Consultar informações de produtos. |
+
+Essa estrutura possibilita futuras integrações com assistentes e plataformas de comunicação, como WhatsApp e Telegram.
+
+Os bots dessas plataformas não fazem parte da implementação atual.
+
+---
+
+# 9. Recomendações de reposição
+
+O motor de recomendações utiliza informações relacionadas às vendas, ao estoque disponível, ao estoque mínimo e aos prazos de entrega dos fornecedores.
+
+# 9.1 Informações consideradas
+
+- Histórico de vendas.
+- Demanda média diária.
+- Estoque disponível.
+- Estoque mínimo.
+- Cobertura estimada em dias.
+- Prazo de entrega do fornecedor.
+- Risco de falta de produtos.
+- Quantidade sugerida para reposição.
+
+# 9.2 Estimativa de demanda
+
+A demanda diária considera uma combinação ponderada das médias de vendas dos últimos 14 e 30 dias.
+
+A utilização de diferentes períodos permite considerar tanto o comportamento recente quanto o histórico de vendas.
+
+# 9.3 Cobertura de estoque
+
+A cobertura estimada representa a quantidade aproximada de dias durante os quais o estoque poderá atender à demanda calculada.
+
+```text
+Cobertura estimada = Estoque disponível / Demanda média diária
+```
+
+O cálculo depende da existência de demanda positiva.
+
+As recomendações possuem caráter auxiliar, permanecendo a decisão final de compra sob responsabilidade do gestor.
+
+O motor de recomendações utiliza regras de negócio e métodos estatísticos, sendo distinto do agente de Inteligência Artificial utilizado no cadastro por fotografia.
+
+---
+
+# 10. Big Data e Ciência de Dados
+
+Para o desenvolvimento das atividades acadêmicas de análise de dados, foi utilizado o **Retail Store Inventory Forecasting Dataset**, disponibilizado na plataforma Kaggle.
+
+# 10.1 Características da base
+
+| Característica | Resultado |
+|---|---:|
+| Registros | 73.100 |
+| Variáveis | 15 |
+| Valores ausentes | 0 |
+| Registros totalmente duplicados | 0 |
+| Valores negativos identificados | 673 |
+
+Os valores negativos identificados na variável de previsão de demanda foram ajustados para zero durante o tratamento dos dados.
+
+# 10.2 Etapas desenvolvidas
+
+- Definição do problema.
+- Seleção da base de dados.
+- Inspeção das variáveis.
+- Limpeza e saneamento.
+- Identificação de inconsistências.
+- Análise exploratória.
+- Estatísticas descritivas.
+- Visualização dos dados.
+- Modelagem preditiva.
+- Avaliação dos resultados.
+- Discussão sobre ética e LGPD.
+
+# 10.3 Modelagem preditiva
+
+Foi desenvolvido um experimento acadêmico utilizando o algoritmo Random Forest Regressor, comparado com um modelo de referência.
+
+A avaliação utilizou uma divisão temporal dos dados.
+
+| Métrica | Modelo de referência | Random Forest |
+|---|---:|---:|
+| MAE | 119,75 | 89,87 |
+| RMSE | 153,50 | 109,06 |
+| R² | -1,011 | -0,015 |
+
+O Random Forest apresentou redução dos erros em comparação com o modelo de referência.
+
+Entretanto, o resultado negativo de R² demonstra que o modelo ainda apresenta limitações e necessita de aprimoramento antes de uma eventual utilização operacional.
+
+O experimento possui finalidade acadêmica e não está apresentado como modelo preditivo integrado ao motor de recomendações da aplicação.
+
+# 10.4 Valores reais e previstos
+
+![Valores reais e previstos](docs/TED03_real_vs_previsto.png)
+
+# 10.5 Distribuição dos erros
+
+![Distribuição dos erros](docs/TED03_distribuicao_erros.png)
+
+# 10.6 Documentação e resultados
+
+- [Métricas da modelagem](docs/TED03_metricas.csv)
+- [TEDs consolidadas de Big Data](docs/big-data/TEDs-Big-Data.pdf)
+- [Notebooks de análise](notebooks/)
+- [Diretório de dados](data/)
+
+---
+
+# 11. Tecnologias utilizadas
+
+| Tecnologia | Aplicação |
+|---|---|
+| Python | Desenvolvimento da lógica e dos serviços. |
+| Flask | Desenvolvimento do back-end e da API REST. |
+| SQLite | Persistência local dos dados. |
+| PostgreSQL | Ajustes adicionais de compatibilidade de persistência. |
+| HTML5 | Estrutura da interface. |
+| CSS3 | Estilização e responsividade. |
+| JavaScript | Interatividade e comunicação com a API. |
+| Anthropic API | Processamento de fotografias. |
+| Google OAuth | Autenticação por conta Google. |
+| MCP | Comunicação com agentes externos. |
+| Pandas | Manipulação e tratamento de dados. |
+| NumPy | Operações numéricas. |
+| Matplotlib | Visualização de dados. |
+| Scikit-learn | Modelagem preditiva. |
+| Jupyter Notebook | Análise e experimentação. |
+| OpenAPI | Especificação da API REST. |
+| Swagger UI | Documentação interativa da API. |
+| Postman | Testes e consultas à API. |
+| Figma | Prototipação da interface. |
+| Visual Studio Code | Ambiente de desenvolvimento. |
+| Git | Controle de versões. |
+| GitHub | Hospedagem do código-fonte. |
+| Render | Publicação da aplicação. |
+| Gunicorn | Servidor WSGI para produção. |
+
+---
+
+# 12. Arquitetura do sistema
+
+A aplicação possui uma arquitetura organizada em camadas, separando a interface, a API, as regras de negócio, a análise de dados e a persistência.
+
+```mermaid
+flowchart TD
+    A[Interface Web SPA] --> B[API REST Flask]
+    B --> C[Autenticação e Autorização]
+    B --> D[Camada de Serviços]
+    D --> E[Motor de Análise]
+    D --> F[Banco de Dados]
+    B --> G[Agente de IA]
+    G --> H[API Anthropic]
+    G --> D
+    I[Servidor MCP] --> B
+    J[Google OAuth] --> C
+```
+
+# 12.1 Responsabilidades das camadas
+
+| Camada | Responsabilidade |
+|---|---|
+| Apresentação | Interface e interação com o usuário. |
+| API | Recebimento e processamento de requisições. |
+| Autenticação | Controle de acesso e permissões. |
+| Serviços | Aplicação das regras de negócio. |
+| Análise | Estimativas de demanda e recomendações. |
+| Inteligência Artificial | Processamento de fotografias. |
+| Persistência | Armazenamento e integridade dos dados. |
+
+# 12.2 Evolução tecnológica
+
+Durante as etapas iniciais, o projeto considerou a utilização do Django.
+
+No desenvolvimento do MVP, a equipe optou pelo Flask, considerando sua simplicidade, flexibilidade e adequação às necessidades da aplicação.
+
+Essa transição está registrada nos documentos acadêmicos e representa parte da evolução técnica do projeto.
+
+---
+
+# 13. Banco de dados
+
+O banco de dados foi estruturado para armazenar as informações necessárias ao funcionamento da aplicação.
+
+# 13.1 Principais entidades
+
+| Entidade | Finalidade |
+|---|---|
+| `usuario` | Informações e permissões dos usuários. |
+| `categoria` | Classificação dos produtos. |
+| `fornecedor` | Informações dos fornecedores. |
+| `produto` | Cadastro e informações de estoque. |
+| `movimentacao` | Registro de entradas e saídas. |
+| `recomendacao` | Registro das sugestões de reposição. |
+
+# 13.2 Modelo conceitual simplificado
+
+```mermaid
+erDiagram
+    CATEGORIA ||--o{ PRODUTO : classifica
+    FORNECEDOR ||--o{ PRODUTO : fornece
+    PRODUTO ||--o{ MOVIMENTACAO : possui
+    USUARIO ||--o{ MOVIMENTACAO : registra
+    PRODUTO ||--o{ RECOMENDACAO : recebe
+```
+
+# 13.3 Características da persistência
+
+- Integridade referencial.
+- Validação das informações.
+- Controle de transações.
+- Preservação do histórico.
+- Valores monetários armazenados em centavos.
+- Datas registradas em UTC.
+- Desativação lógica de produtos.
+
+# 13.4 Dados de demonstração
+
+Em uma execução registrada da geração da base de demonstração, foram disponibilizados:
+
+| Entidade | Quantidade |
+|---|---:|
+| Usuários | 3 |
+| Categorias | 5 |
+| Fornecedores | 3 |
+| Produtos | 16 |
+| Movimentações | 565 |
+| Recomendações | 6 |
+
+As quantidades podem variar conforme as operações realizadas e a geração dos dados.
+
+# 13.5 Script do banco
+
+[Visualizar schema SQL](database/schema.sql)
+
+---
+
+# 14. Regras de negócio
+
+1. O saldo de estoque é atualizado por movimentações.
+2. Não é permitida uma saída superior ao saldo disponível.
+3. Produtos inativos não podem receber novas movimentações.
+4. A desativação lógica preserva o histórico dos produtos.
+5. As movimentações registradas são imutáveis.
+6. Os motivos devem ser compatíveis com o tipo de movimentação.
+7. Produtos com estoque baixo ou crítico recebem alertas.
+8. As recomendações consideram demanda, estoque e prazo de entrega.
+9. O acesso às funcionalidades depende do perfil do usuário.
+10. O cadastro por fotografia passa por validações.
+11. A identificação de duplicidades evita cadastros repetidos.
+12. As decisões relacionadas às recomendações permanecem sob responsabilidade do gestor.
+
+---
+
+# 15. Perfis de acesso
+
+O sistema utiliza três perfis de acesso para organizar as responsabilidades dos usuários.
+
+| Perfil | Responsabilidade |
+|---|---|
+| ADMINISTRADOR | Administração do sistema e gerenciamento de usuários. |
+| GESTOR | Gerenciamento de produtos, estoque e recomendações. |
+| OPERADOR | Consultas e operações relacionadas à rotina de estoque. |
+
+O cadastro por fotografia está disponível aos usuários autenticados, conforme as regras implementadas.
+
+As permissões são verificadas no back-end, não dependendo exclusivamente da interface.
+
+---
+
+# 16. Segurança e autenticação
+
+O sistema utiliza mecanismos de autenticação e autorização para proteger o acesso às informações.
+
+# 16.1 Recursos implementados
+
+- Autenticação por e-mail e senha.
+- Autenticação opcional com Google.
+- Senhas protegidas por hash PBKDF2-SHA256.
+- Tokens de autenticação assinados.
+- Autenticação por Bearer Token.
+- Expiração dos tokens após oito horas.
+- Invalidação de tokens após alteração de senha.
+- Bloqueio após cinco tentativas inválidas de login.
+- Controle de acesso por perfil.
+- Validação dos dados recebidos pela API.
+- Restrições de integridade no banco.
+- Limitação de requisições ao agente de IA.
+
+# 16.2 Login com Google
+
+O login com Google somente permite o acesso de usuários previamente cadastrados e ativos no sistema.
+
+Contas não autorizadas não recebem acesso automaticamente.
+
+# 16.3 Proteção de credenciais
+
+Chaves de API, senhas de produção e demais credenciais devem ser configuradas por variáveis de ambiente.
+
+Nenhuma credencial real de produção deve ser publicada no repositório.
+
+As credenciais de demonstração apresentadas neste documento são destinadas exclusivamente à avaliação acadêmica em ambientes isolados com dados fictícios.
+
+---
+
+# 17. API REST
+
+A API permite a comunicação entre a interface, os serviços internos e possíveis integrações externas.
+
+# 17.1 Documentação
+
+- [Swagger UI online](https://sistema-agroestoque.onrender.com/api-docs)
+- [Especificação OpenAPI](docs/api/openapi.yaml)
+- [Coleção Postman](docs/api/AgroEstoque.postman_collection.json)
+
+# 17.2 Principais endpoints
+
+| Método | Endpoint | Finalidade |
+|---|---|---|
+| POST | `/api/auth/login` | Autenticação. |
+| POST | `/api/auth/google` | Login com Google. |
+| GET | `/api/dashboard` | Indicadores gerenciais. |
+| GET | `/api/produtos` | Consulta de produtos. |
+| POST | `/api/produtos` | Cadastro de produtos. |
+| GET | `/api/movimentacoes` | Consulta de movimentações. |
+| POST | `/api/movimentacoes` | Registro de entrada ou saída. |
+| GET | `/api/recomendacoes` | Consulta de recomendações. |
+| POST | `/api/agente/foto` | Cadastro por fotografia. |
+| GET | `/api/usuarios` | Consulta de usuários. |
+| POST | `/api/usuarios` | Cadastro de usuários. |
+
+A especificação OpenAPI contém a relação detalhada dos endpoints, parâmetros, permissões e respostas da API.
+
+# 17.3 Autenticação das requisições
+
+As rotas protegidas utilizam o cabeçalho:
+
+```http
+Authorization: Bearer SEU_TOKEN
+```
+
+# 17.4 Testes com Postman
+
+1. Importar a coleção disponível em `docs/api/`.
+2. Configurar o endereço da aplicação.
+3. Realizar a autenticação.
+4. Utilizar o token nas requisições protegidas.
+5. Consultar os endpoints conforme o perfil autorizado.
+
+---
+
+ # 18. Instalação e execução local
+
+# 18.1 Pré-requisitos
+
+- Python 3.10 ou superior.
+- Git.
+- Terminal PowerShell, Linux ou macOS.
+- Conexão com a internet para utilização dos serviços externos.
+
+# 18.2 Clonar o repositório
 
 ```bash
-export ANTHROPIC_API_KEY="sk-ant-..."                 # chave da API da Anthropic
-export AGROESTOQUE_MODELO_IA="MODELO_COMPATIVEL" # opcional; confira a disponibilidade no provedor
+git clone https://github.com/pedroigor-instaplayer/sistema-agroestoque.git
+cd sistema-agroestoque
 ```
 
-- **Tratamento de duplicidades:** o mesmo código de barras ou o mesmo nome (sem diferenciar maiúsculas e acentos) devolve o produto existente.
-- **Sem preço legível**, o produto entra com R$ 0,00 e o painel avisa "Preço a definir".
-- **Foto sem produto claro** não cadastra nada: o agente explica o motivo e pede outra foto.
-- **Quem pode usar:** qualquer perfil autenticado, inclusive **Operador** (decisão do projeto: quem trabalha na loja cadastra; o cadastro manual continua só para gestão). A autorização deve ser revista conforme a política de acesso da implantação.
-- **Controles:** máximo de 10 fotos por minuto por usuário, 6 MB por foto, tipo conferido pelo conteúdo do arquivo, e o modelo **nunca escreve no banco**: a resposta dele passa pelas mesmas validações do cadastro manual.
-- **Privacidade e custo:** a foto é enviada à API da Anthropic para ser analisada (o navegador a reduz para 1280 px antes) e **não é guardada** no sistema. Cada foto é uma chamada paga da API.
+# 18.3 Criar o ambiente virtual
 
-### Servidor MCP (integrações externas)
-
-`scripts/mcp_agroestoque.py` é um servidor [MCP](https://modelcontextprotocol.io) (stdio, sem dependências) com as ferramentas `cadastrar_produto` e `consultar_produto`. Uma integração externa pode utilizar essas ferramentas para acessar a API do sistema, respeitando as regras de autenticação. Para integrações externas, utilize credenciais próprias com permissões mínimas:
-
-```json
-{"mcpServers": {"agroestoque": {
-  "command": "python3", "args": ["scripts/mcp_agroestoque.py"],
-  "env": {"AGROESTOQUE_URL": "http://127.0.0.1:8000",
-          "AGROESTOQUE_EMAIL": "agente@daroca.com.br", "AGROESTOQUE_SENHA": "..."}}}}
+```bash
+python -m venv .venv
 ```
 
-> O servidor MCP e a rota `/api/agente/produtos` já estão prontos. O **bot** de WhatsApp/Telegram em si (receber a mensagem, baixar a foto e conversar com o agente) é um componente à parte, ainda não incluído.
+# Windows
 
-## Publicação no Render (planejamento de implantação)
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-O GitHub armazena o código-fonte, mas a aplicação só ficará online após configurar e publicar um serviço web no Render.
+# Linux ou macOS
 
-### Configuração prevista do serviço web
+```bash
+source .venv/bin/activate
+```
 
-- **Repositório:** `pedroigor-instaplayer/sistema-agroestoque` (branch `main`);
-- **Runtime:** Python;
-- **Build command:** `pip install -r requirements-deploy.txt`;
-- **Start command:** `gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1`;
-- **Health check path:** `/api/saude`.
+# 18.4 Instalar as dependências
 
-### Variáveis de ambiente
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+# 18.5 Inicializar o banco de dados
+
+Em uma nova instalação:
+
+```bash
+flask --app agroestoque init-db
+```
+
+# 18.6 Carregar dados de demonstração
+
+Em uma instalação local destinada a testes:
+
+```bash
+flask --app agroestoque seed-demo
+```
+
+Após a execução, estarão disponíveis os usuários de demonstração apresentados na seção 2 deste documento.
+
+# 18.7 Criar um usuário
+
+```bash
+flask --app agroestoque criar-usuario
+```
+
+# 18.8 Executar a aplicação
+
+```bash
+python run.py
+```
+
+# 18.9 Acessar o sistema
+
+```text
+http://127.0.0.1:5000/
+```
+
+# 18.10 Acessar a documentação da API
+
+```text
+http://127.0.0.1:5000/api-docs
+```
+
+# 18.11 Resumo da instalação no Windows
+
+```powershell
+git clone https://github.com/pedroigor-instaplayer/sistema-agroestoque.git
+cd sistema-agroestoque
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+flask --app agroestoque init-db
+flask --app agroestoque seed-demo
+python run.py
+```
+
+> Utilize os comandos de inicialização e geração de dados de demonstração em uma instalação nova ou em um ambiente de testes. Faça backup antes de executar operações que possam modificar um banco existente.
+
+---
+
+# 19. Variáveis de ambiente
 
 | Variável | Finalidade |
 |---|---|
-| `AGROESTOQUE_PRODUCAO=1` | Ativa o modo de produção |
-| `AGROESTOQUE_SECRET_KEY` | Chave longa e aleatória, configurada diretamente no Render |
-| `AGROESTOQUE_DATABASE` | Caminho persistente para o arquivo SQLite |
-| `ANTHROPIC_API_KEY` | Chave privada da API para cadastro por foto, quando utilizada |
-| `AGROESTOQUE_MODELO_IA` | Modelo de visão configurável, conforme disponibilidade da API |
+| `ANTHROPIC_API_KEY` | Chave da API de Inteligência Artificial. |
+| `AGROESTOQUE_MODELO_IA` | Modelo utilizado pelo agente. |
+| `AGROESTOQUE_GOOGLE_CLIENT_ID` | Identificador OAuth do Google. |
+| `AGROESTOQUE_SECRET_KEY` | Chave de assinatura dos tokens. |
+| `AGROESTOQUE_PRODUCAO` | Configuração do ambiente de produção. |
+| `AGROESTOQUE_DATABASE` | Configuração do banco SQLite. |
 
-A chave de produção pode ser gerada localmente com `python -c "import secrets; print(secrets.token_hex(32))"`. **Nunca publique chaves, senhas, `.env`, arquivos SQLite ou backups no GitHub.**
+# 19.1 Configuração da IA no Windows
 
-### Atenção especial ao banco SQLite
+```powershell
+$env:ANTHROPIC_API_KEY="SUA_CHAVE_API"
+```
 
-O banco de dados contém usuários, produtos, movimentações e recomendações e **não deve ser recriado ou sobrescrito** durante a publicação. A pasta `instance/` permanece fora do Git. Antes de implantar, é necessário definir um procedimento seguro de transferência do banco existente para armazenamento persistente e verificar os registros depois da migração.
+# 19.2 Configuração do Google
 
-Em hospedagem sem disco persistente, os arquivos SQLite podem desaparecer em reinicializações ou novas implantações. Portanto, **não usar SQLite em armazenamento temporário para dados importantes**. Um disco persistente no Render pode exigir plano pago; outra alternativa é adaptar o sistema para um banco externo persistente, o que requer mudanças no código.
+```powershell
+$env:AGROESTOQUE_GOOGLE_CLIENT_ID="SEU_CLIENT_ID"
+```
 
-A implantação deve usar HTTPS. Para a configuração atual, manter um único worker evita inconsistências nos limites de tentativas de login e de fotos, que são mantidos em memória. A migração para vários workers exigirá um mecanismo compartilhado para esses limites.
+# 19.3 Configuração no Linux ou macOS
 
-O login por e-mail e senha, com usuários cadastrados pelo administrador, é a configuração principal. **Não é necessário configurar login Google** para publicar esta versão.
+```bash
+export ANTHROPIC_API_KEY="SUA_CHAVE_API"
+export AGROESTOQUE_GOOGLE_CLIENT_ID="SEU_CLIENT_ID"
+```
 
-## Organização do projeto
+Após configurar as variáveis, reinicie o servidor.
+
+Os valores apresentados são exemplos e devem ser substituídos pelas credenciais do ambiente utilizado.
+
+As funcionalidades externas dependem da configuração correta dos respectivos serviços.
+
+---
+
+# 20. Testes automatizados
+
+O AgroEstoque possui uma suíte de testes automatizados desenvolvida para verificar o comportamento das funcionalidades, das regras de negócio e dos mecanismos de segurança.
+
+# 20.1 Resultados registrados
+
+| Indicador | Resultado |
+|---|---:|
+| Testes executados | 121 |
+| Testes aprovados | 121 |
+| Testes reprovados | 0 |
+| Aproveitamento da execução | 100% |
+
+# 20.2 Áreas avaliadas
+
+- Autenticação.
+- Autorização por perfil.
+- Cadastro de produtos.
+- Movimentações de estoque.
+- Validação de saldo.
+- Recomendações de reposição.
+- Indicadores gerenciais.
+- Segurança da API.
+- Login com Google.
+- Agente de Inteligência Artificial.
+- Integrações e serviços.
+
+# 20.3 Executar os testes
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+# 20.4 Código dos testes
+
+[Acessar diretório de testes](tests/)
+
+Os resultados demonstram o atendimento aos cenários avaliados, mas não representam garantia de ausência de falhas ou precisão integral da Inteligência Artificial.
+
+---
+
+# 21. Design de Interação
+
+O desenvolvimento da interface considerou aspectos de organização visual, clareza das informações, facilidade de navegação e experiência do usuário.
+
+# 21.1 Prototipação
+
+O protótipo foi desenvolvido utilizando o Figma, permitindo representar as principais telas e os fluxos de interação antes da implementação.
+
+- [Protótipo interativo no Figma](https://www.figma.com/proto/s8pbgaIBP1MINQPgiAp9CO/Semt%C3%ADtulo?node-id=01&t=NqTJh6PPulvGkXlL-1)
+- [Protótipo HTML](docs/prototipo/index.html)
+- [Documentação do protótipo](docs/design/TED01-Prototipo.pdf)
+
+# 21.2 Decisões de design
+
+- Identidade visual relacionada ao segmento agropecuário.
+- Organização das funcionalidades em menu lateral.
+- Utilização de cartões informativos.
+- Destaque visual para produtos em situação crítica.
+- Padronização de botões e formulários.
+- Mensagens de confirmação e erro.
+- Organização hierárquica das informações.
+- Adaptação a diferentes dispositivos.
+
+# 21.3 Principais telas
+
+| Tela | Finalidade |
+|---|---|
+| Login | Permitir acesso autorizado. |
+| Dashboard | Apresentar indicadores gerenciais. |
+| Produtos | Gerenciar e consultar mercadorias. |
+| Cadastro por fotografia | Auxiliar no cadastro utilizando IA. |
+| Movimentações | Registrar entradas e saídas. |
+| Recomendações | Apresentar sugestões de reposição. |
+| Usuários | Gerenciar usuários e permissões. |
+
+As imagens dos protótipos e as justificativas das decisões de design estão disponíveis nos documentos acadêmicos da disciplina.
+
+---
+
+# 22. Testes de usabilidade
+
+Foram realizados testes de usabilidade com quatro participantes na empresa Da Roça – Agropecuária & Pet.
+
+Durante a avaliação, os participantes não relataram dificuldades relevantes na utilização das funcionalidades avaliadas.
+
+# 22.1 Feedbacks obtidos
+
+| Feedback | Encaminhamento |
+|---|---|
+| Aprimorar as recomendações inteligentes. | Identificado como oportunidade de evolução. |
+| Disponibilizar cadastro por fotografia. | Funcionalidade implementada. |
+
+# 22.2 Melhorias implementadas
+
+A partir dos feedbacks recebidos, foi incorporado o cadastro de produtos por fotografia utilizando Inteligência Artificial.
+
+Após a implementação, foram realizadas verificações funcionais.
+
+Não foi realizada uma nova rodada formal de testes de usabilidade com os participantes após todos os refinamentos.
+
+# 22.3 Documentação
+
+[Relatório final de Design de Interação](docs/design/TED02-Relatorio-Final.pdf)
+
+---
+
+# 23. Acessibilidade
+
+Foram realizadas verificações de acessibilidade com auxílio das ferramentas de inspeção do Mozilla Firefox.
+
+Na avaliação inicial, foi identificado um contraste de 3,78:1 em elementos da interface, abaixo da referência de 4,5:1 aplicável a textos comuns no nível AA das WCAG.
+
+# 23.1 Melhorias realizadas
+
+- Ajuste das cores dos textos secundários.
+- Aprimoramento do contraste visual.
+- Ajustes no menu lateral.
+- Melhoria da indicação de foco.
+- Suporte à preferência por movimento reduzido.
+
+# 23.2 Resultados
+
+Na última verificação realizada, não foram identificados alertas no escopo avaliado do dashboard.
+
+Esse resultado não representa certificação integral de conformidade com as WCAG.
+
+Avaliações complementares com navegação por teclado, tecnologias assistivas e demais telas ainda são necessárias.
+
+---
+
+# 24. Publicação da aplicação
+
+A aplicação está disponibilizada na plataforma Render.
+
+# Acesso online
+
+**https://sistema-agroestoque.onrender.com/**
+
+# Documentação da API
+
+**https://sistema-agroestoque.onrender.com/api-docs**
+
+# 24.1 Servidor de produção
+
+O projeto utiliza Gunicorn para execução em ambiente de produção.
+
+```bash
+gunicorn wsgi:app --bind 0.0.0.0:$PORT
+```
+
+# 24.2 Recomendações de implantação
+
+- Utilizar HTTPS.
+- Configurar credenciais próprias.
+- Proteger as variáveis de ambiente.
+- Garantir persistência dos dados.
+- Realizar cópias de segurança.
+- Monitorar erros e disponibilidade.
+- Avaliar os limites dos serviços externos.
+- Desativar o modo de depuração em produção.
+
+Quando utilizado SQLite, é necessário garantir a persistência do arquivo do banco de dados.
+
+Os controles de tentativas de autenticação e limites de requisições mantidos em memória devem ser considerados ao configurar múltiplos processos.
+
+---
+
+# 25. Estrutura do repositório
 
 ```text
 sistema-agroestoque/
 │
-├── README.md
-├── run.py
-├── wsgi.py
-├── requirements.txt
-├── requirements-deploy.txt
-│
 ├── agroestoque/
+│   ├── templates/
+│   ├── static/
 │   ├── __init__.py
-│   ├── agente.py               # cadastro de produtos por foto
-│   ├── google.py              # integração opcional, não configurada
+│   ├── agente.py
+│   ├── analise.py
 │   ├── api.py
 │   ├── auth.py
-│   ├── servicos.py
-│   ├── analise.py
-│   ├── db.py
-│   ├── validacao.py
-│   ├── erros.py
-│   ├── serializers.py
-│   ├── util.py
 │   ├── cli.py
-│   ├── web.py
 │   ├── config.py
-│   ├── templates/
-│   └── static/
+│   ├── db.py
+│   ├── erros.py
+│   ├── google.py
+│   ├── serializers.py
+│   ├── servicos.py
+│   ├── util.py
+│   ├── validacao.py
+│   └── web.py
 │
+├── data/
 ├── database/
-│   ├── schema.sql
-│   └── consultas_uteis.sql
-│
-├── tests/
-│
-├── scripts/
-│   ├── gerar_postman.py
-│   └── mcp_agroestoque.py
 │
 ├── docs/
 │   ├── api/
-│   │   ├── openapi.yaml
-│   │   └── AgroEstoque.postman_collection.json
+│   │   ├── AgroEstoque.postman_collection.json
+│   │   └── openapi.yaml
+│   │
+│   ├── big-data/
+│   │   └── TEDs-Big-Data.pdf
+│   │
+│   ├── design/
+│   │   ├── TED01-Prototipo.pdf
+│   │   └── TED02-Relatorio-Final.pdf
+│   │
+│   ├── inteligencia-artificial/
+│   │   ├── TED01-Identificacao-do-Problema.pdf
+│   │   ├── TED02-Desenvolvimento-da-Interface.pdf
+│   │   └── TED03-Desenvolvimento-Parcial-do-MVP.pdf
+│   │
+│   ├── programacao-web/
+│   │   ├── TED01-Diagnostico-e-Requisitos.pdf
+│   │   ├── TED02-Desenvolvimento-da-Interface.pdf
+│   │   ├── TED03-Backend-e-Persistencia.pdf
+│   │   └── TED04-Entrega-Final.pdf
+│   │
 │   ├── prototipo/
-│   └── documentos das TEDs
+│   │   └── index.html
+│   │
+│   ├── README.md
+│   ├── TED03_distribuicao_erros.png
+│   ├── TED03_metricas.csv
+│   └── TED03_real_vs_previsto.png
 │
-├── data/
-│
-└── notebooks/
-    ├── TED02/
-    └── TED03/
+├── notebooks/
+├── scripts/
+├── tests/
+├── requirements.txt
+├── run.py
+├── wsgi.py
+└── README.md
 ```
 
-A estrutura apresenta os principais diretórios e arquivos do projeto. Os conteúdos internos podem ser ampliados conforme a evolução da implementação.
+# 25.1 Responsabilidades dos diretórios
 
-## Tecnologias utilizadas
-
-| Tecnologia | Utilidade |
+| Diretório | Finalidade |
 |---|---|
-| Python 3.10+ | Linguagem principal |
-| Flask 3 | Estrutura web |
-| SQLite | Banco de dados |
-| `sqlite3` | Comunicação com o banco |
-| Werkzeug | Segurança e hash de senhas |
-| itsdangerous | Assinatura de tokens |
-| HTML5 | Estrutura da interface |
-| CSS3 | Estilização |
-| JavaScript ES2020 | Interatividade e comunicação com a API |
-| OpenAPI 3 | Documentação da API |
-| Swagger UI | Documentação interativa |
-| Postman | Testes das rotas |
-| Pandas | Análise e manipulação de dados |
-| NumPy | Operações numéricas |
-| Matplotlib | Visualização de dados |
-| Scikit-learn | Desenvolvimento e avaliação de modelos de Machine Learning |
-| Jupyter Notebook | Desenvolvimento das análises e modelos |
-| Git | Controle de versão |
-| GitHub | Gerenciamento e compartilhamento do código |
-
-## Decisões técnicas
-
-- **Flask e sqlite3:** utilização de um framework web e da biblioteca de banco de dados disponível na biblioteca padrão do Python, mantendo a aplicação organizada e com poucas dependências;
-- **Separação das responsabilidades:** regras de negócio isoladas da camada HTTP, facilitando a manutenção e a evolução do sistema;
-- **Valores financeiros em centavos:** armazenamento com números inteiros para evitar problemas de arredondamento;
-- **Dados em UTC:** padronização das informações temporais;
-- **Token Bearer:** autenticação adequada à comunicação entre a interface, a API, o Swagger e o Postman;
-- **Motor de análise em Python:** utilização de cálculos estatísticos explicáveis para apresentar estimativas e recomendações;
-- **Aprendizado de máquina:** utilização do Random Forest Regressor em estudo experimental de previsão de vendas;
-- **Defesa em profundidade:** aplicação de validações tanto na API quanto no banco de dados, incluindo restrições e gatilhos.
-
-## Limitações conhecidas
-
-A versão atual possui algumas limitações técnicas que devem ser consideradas:
-
-- O bloqueio de tentativas de login e o limite de fotos utilizam memória do processo; em ambientes com múltiplos processos, recomenda-se armazenamento compartilhado;
-- O Swagger UI é carregado por CDN e precisa de internet;
-- O cadastro por foto depende de uma API externa, com custo por utilização e envio da imagem para análise;
-- O código inclui uma integração opcional de login Google, mas ela não faz parte da configuração de implantação adotada;
-- A seleção de produtos na tela de movimentações apresenta até 100 itens;
-- A estimativa de demanda depende da qualidade e da disponibilidade do histórico de vendas;
-- A base utilizada no TED 02 e no TED 03 é sintética e não representa integralmente o comportamento comercial real da Da Roça;
-- O modelo Random Forest apresentou resultados melhores que o baseline, mas ainda possui limitações preditivas, incluindo R² negativo no conjunto de teste;
-- O modelo de Machine Learning ainda não está integrado ao fluxo operacional de recomendações do sistema.
-
-Essas limitações representam pontos que podem ser considerados em evoluções futuras.
-
-## Possibilidades de evolução
-
-Entre as possibilidades de continuidade do AgroEstoque estão:
-
-- Aprimoramento dos métodos de previsão de demanda;
-- Avaliação de outras técnicas de aprendizado de máquina;
-- Integração entre o modelo preditivo e o sistema de estoque;
-- Integração com sistemas de gestão utilizados pelos estabelecimentos;
-- Ampliação de indicadores e relatórios;
-- Melhorias na experiência de utilização;
-- Validação das recomendações com dados reais;
-- Avaliação da precisão das sugestões de reposição junto aos usuários.
-
-Essas possibilidades representam propostas futuras, não devendo ser confundidas com funcionalidades já implementadas.
+| `agroestoque/` | Código-fonte da aplicação. |
+| `data/` | Bases de dados utilizadas nas análises. |
+| `database/` | Scripts relacionados ao banco de dados. |
+| `docs/` | Documentação técnica e acadêmica. |
+| `notebooks/` | Análises e experimentos de Ciência de Dados. |
+| `scripts/` | Scripts auxiliares e integrações. |
+| `tests/` | Testes automatizados. |
 
 ---
 
-## Equipe e contexto
+# 26. Documentação acadêmica – TEDs
 
-Projeto desenvolvido no curso de Análise e Desenvolvimento de Sistemas – UNIBALSAS, no contexto das atividades acadêmicas de desenvolvimento de software e projeto integrador.
+O projeto integra os conhecimentos desenvolvidos em quatro disciplinas do curso de Análise e Desenvolvimento de Sistemas.
 
-**Instituição parceira:** Da Roça – Agropecuária & Pet.
+A documentação está organizada por disciplina, permitindo acompanhar as etapas de planejamento, desenvolvimento, análise e validação da solução.
 
-**Equipe de desenvolvimento:**
+# 26.1 Big Data e Ciência de Dados
 
-- André Rocha;
-- Michel Guido;
-- Mickael Miranda;
-- Pedro Igor;
-- Dhonathan dos Santos.
+As atividades contemplam a definição do problema, seleção do dataset, tratamento dos dados, análise exploratória, modelagem preditiva, ética, LGPD e apresentação dos resultados.
 
-**Professor:** Marcos David Souza Ramos.
+| Documento | Acesso |
+|---|---|
+| TEDs consolidadas de Big Data e Ciência de Dados | [Visualizar PDF](docs/big-data/TEDs-Big-Data.pdf) |
+| Métricas da modelagem | [Visualizar CSV](docs/TED03_metricas.csv) |
+| Distribuição dos erros | [Visualizar gráfico](docs/TED03_distribuicao_erros.png) |
+| Valores reais e previstos | [Visualizar gráfico](docs/TED03_real_vs_previsto.png) |
+
+# 26.2 Inteligência Artificial
+
+As atividades registram a evolução da solução, desde a identificação do problema até o desenvolvimento parcial do Produto Mínimo Viável.
+
+| Atividade | Descrição | Documento |
+|---|---|---|
+| TED 1 | Identificação do problema, modelagem da solução e definição do MVP. | [Visualizar PDF](docs/inteligencia-artificial/TED01-Identificacao-do-Problema.pdf) |
+| TED 2 | Desenvolvimento da interface da aplicação. | [Visualizar PDF](docs/inteligencia-artificial/TED02-Desenvolvimento-da-Interface.pdf) |
+| TED 3 | Desenvolvimento parcial do MVP. | [Visualizar PDF](docs/inteligencia-artificial/TED03-Desenvolvimento-Parcial-do-MVP.pdf) |
+
+# 26.3 Programação para Web
+
+As atividades documentam o processo de desenvolvimento da aplicação, incluindo levantamento de requisitos, construção da interface, implementação do back-end, persistência de dados e entrega da solução.
+
+| Atividade | Descrição | Documento |
+|---|---|---|
+| TED 1 | Diagnóstico da demanda, levantamento de requisitos e planejamento da solução. | [Visualizar PDF](docs/programacao-web/TED01-Diagnostico-e-Requisitos.pdf) |
+| TED 2 | Desenvolvimento da interface da aplicação. | [Visualizar PDF](docs/programacao-web/TED02-Desenvolvimento-da-Interface.pdf) |
+| TED 3 | Desenvolvimento do back-end e persistência de dados. | [Visualizar PDF](docs/programacao-web/TED03-Backend-e-Persistencia.pdf) |
+| TED 4 | Entrega da solução completa e apresentação final. | [Visualizar PDF](docs/programacao-web/TED04-Entrega-Final.pdf) |
+
+# 26.4 Design de Interação
+
+As atividades contemplam a prototipação, as decisões de design, a experiência do usuário, os testes de usabilidade e as melhorias de acessibilidade.
+
+| Atividade | Descrição | Documento |
+|---|---|---|
+| TED 1 | Protótipo Da Roça Inteligente. | [Visualizar PDF](docs/design/TED01-Prototipo.pdf) |
+| TED 2 | Relatório final de Design de Interação. | [Visualizar PDF](docs/design/TED02-Relatorio-Final.pdf) |
+
+# 26.5 Documentação complementar
+
+- [Diretório de documentação](docs/)
+- [Protótipo HTML](docs/prototipo/index.html)
+- [Protótipo interativo no Figma](https://www.figma.com/proto/s8pbgaIBP1MINQPgiAp9CO/Semt%C3%ADtulo?node-id=01&t=NqTJh6PPulvGkXlL-1)
+- [Especificação OpenAPI](docs/api/openapi.yaml)
+- [Coleção Postman](docs/api/AgroEstoque.postman_collection.json)
+- [Aplicação publicada](https://sistema-agroestoque.onrender.com/)
 
 ---
 
-## Considerações finais
+# 27. Resultados obtidos
 
-O Da Roça Inteligente – AgroEstoque representa a aplicação prática de conhecimentos de desenvolvimento web, banco de dados, análise de dados e aprendizado de máquina na construção de uma solução voltada para uma necessidade identificada no contexto empresarial.
+O desenvolvimento do projeto permitiu transformar a proposta inicial em uma aplicação web funcional.
 
-O projeto parte do reconhecimento de que o registro das movimentações, embora essencial, não resolve sozinho todas as dificuldades relacionadas ao planejamento de reposição. É necessário transformar as informações armazenadas em indicadores e análises que ajudem os responsáveis a compreender melhor a situação dos produtos.
+Entre os principais resultados alcançados, destacam-se:
 
-A solução desenvolvida contribui para esse processo, organizando informações, apresentando alertas e disponibilizando recomendações para apoiar a tomada de decisão.
+- Implementação do gerenciamento de produtos.
+- Controle de entradas e saídas de estoque.
+- Disponibilização de indicadores gerenciais.
+- Implementação de alertas de estoque.
+- Desenvolvimento do motor de recomendações.
+- Integração com Inteligência Artificial.
+- Cadastro de produtos por fotografia.
+- Implementação de autenticação com Google.
+- Controle de usuários e permissões.
+- Documentação da API REST.
+- Aprovação dos 121 testes automatizados registrados.
+- Realização de testes de usabilidade.
+- Implementação de melhorias de acessibilidade.
+- Desenvolvimento de experimentos de Ciência de Dados.
+- Publicação da aplicação em ambiente online.
+- Organização da documentação acadêmica.
 
-As atividades de modelagem preditiva ampliaram o estudo dos dados, permitindo experimentar um modelo de aprendizado de máquina e comparar seu desempenho com uma referência simples. Os resultados demonstraram avanços em algumas métricas, mas também evidenciaram a necessidade de melhorias e validação com dados reais.
+# 27.1 Indicadores do projeto
 
-Além de sua aplicação no contexto da Da Roça – Agropecuária & Pet, o projeto reúne conhecimentos técnicos e acadêmicos, envolvendo levantamento de requisitos, modelagem, programação, análise de dados, testes, documentação e controle de versão.
+| Indicador | Resultado |
+|---|---:|
+| Disciplinas integradas | 4 |
+| Integrantes da equipe | 5 |
+| Documentos acadêmicos em PDF disponíveis | 10 |
+| Testes automatizados aprovados | 121 |
+| Participantes dos testes de usabilidade | 4 |
+| Registros da base acadêmica | 73.100 |
+| Variáveis da base acadêmica | 15 |
+| Perfis de acesso | 3 |
+| Principais entidades do banco | 6 |
+
+Os resultados demonstram a viabilidade técnica inicial do MVP e seu potencial de contribuição para a organização do estoque.
 
 ---
 
-## Repositório
+# 28. Inovação, viabilidade e impacto
 
-GitHub: https://github.com/pedroigor-instaplayer/sistema-agroestoque
+# 28.1 Inovação
 
-**Da Roça Inteligente — AgroEstoque**
+O cadastro de produtos por fotografia representa um diferencial da solução, utilizando Inteligência Artificial para auxiliar na identificação das informações dos produtos.
 
-Tecnologia, análise de dados e informação a serviço de uma gestão de estoque mais eficiente.
+A integração entre gestão de estoque, indicadores, recomendações e recursos inteligentes permite explorar diferentes tecnologias aplicadas a uma necessidade real.
+
+# 28.2 Viabilidade
+
+A utilização de tecnologias web, ferramentas de código aberto e serviços de hospedagem permitiu desenvolver e disponibilizar um MVP funcional.
+
+A solução apresenta possibilidades de manutenção e evolução conforme as necessidades da empresa.
+
+# 28.3 Impacto
+
+O sistema possui potencial para:
+
+- Facilitar a organização das informações.
+- Reduzir atividades manuais.
+- Auxiliar no acompanhamento do estoque.
+- Apoiar o planejamento de compras.
+- Identificar produtos que necessitam de atenção.
+- Contribuir para a tomada de decisões.
+
+A comprovação de ganhos financeiros, redução de tempo e diminuição de faltas de produtos depende de avaliações adicionais em condições reais de utilização.
+
+---
+
+## 29. Limitações conhecidas
+
+- Necessidade de aprimoramento das recomendações de reposição.
+- Utilização de uma base acadêmica externa nos experimentos.
+- Limitações no desempenho do modelo preditivo.
+- Ausência de métricas abrangentes de precisão do reconhecimento por fotografia.
+- Dependência de serviços externos para funcionalidades de IA e autenticação Google.
+- Possíveis custos associados à API de Inteligência Artificial.
+- Necessidade de avaliações complementares de acessibilidade.
+- Controles de requisições mantidos em memória do processo.
+- Integração direta com o sistema Linkpro ainda não comprovada.
+- Necessidade de mensuração do impacto operacional em condições reais.
+
+---
+
+---
+# 30. Ética, privacidade e LGPD
+
+O desenvolvimento considera princípios de segurança, privacidade e utilização responsável das informações.
+
+# 30.1 Práticas adotadas e recomendadas
+
+- Controle de acesso por autenticação.
+- Restrição de funcionalidades conforme o perfil.
+- Proteção das credenciais.
+- Validação das informações recebidas.
+- Utilização de dados acadêmicos para experimentação.
+- Supervisão humana das informações geradas por IA.
+- Restrição da exposição de informações pessoais e empresariais.
+- Utilização das informações conforme a finalidade do sistema.
+
+As fotografias enviadas para reconhecimento são processadas por um serviço externo de Inteligência Artificial.
+
+Recomenda-se evitar o envio de informações pessoais ou confidenciais que não sejam necessárias ao cadastro dos produtos.
+
+O atendimento integral à Lei Geral de Proteção de Dados depende também de procedimentos organizacionais e avaliações específicas.
+
+---
+
+# 31. Declaração de utilização de Inteligência Artificial
+
+A Inteligência Artificial foi utilizada como ferramenta de apoio durante o desenvolvimento do projeto Da Roça Inteligente – AgroEstoque, contribuindo para a identificação e correção de erros, a organização da documentação, a revisão textual e o aprimoramento da interface.
+
+Sua utilização também auxiliou na implementação de melhorias relacionadas à usabilidade, à acessibilidade e ao desenvolvimento da funcionalidade de cadastro de produtos por fotografia.
+
+| Ferramenta | Finalidade e contribuição |
+|---|---|
+| ChatGPT | Apoio técnico e documental, revisão textual e ajustes de acessibilidade. |
+| Claude / Anthropic | Processamento de imagens e identificação de produtos. |
+
+A equipe permaneceu responsável pelas decisões de desenvolvimento, pela implementação, pela realização dos testes e pela validação das informações apresentadas.
+
+A utilização da Inteligência Artificial ocorreu de forma auxiliar, sem substituir a responsabilidade acadêmica e técnica dos integrantes.
+
+---
+
+# 32. Equipe de desenvolvimento
+
+| Integrante |
+|---|
+| André Rocha Figueredo |
+| Michel Guido Teixeira |
+| Mickael Sousa Miranda |
+| Pedro Igor Ferreira de Carvalho |
+| Dhonantan dos Santos Anchieta Junior |
+
+# Instituição
+
+Centro Universitário de Balsas – UNIBALSAS
+
+Curso: Análise e Desenvolvimento de Sistemas.
+
+Ano: 2026.
+
+### Disciplinas integradas
+
+- Big Data e Ciência de Dados.
+- Inteligência Artificial.
+- Programação para Web.
+- Design de Interação.
+
+# Empresa parceira
+
+Da Roça – Agropecuária & Pet
+
+---
+
+# 33. Referências
+
+- [Python – Documentação oficial](https://docs.python.org/3/)
+- [Flask – Documentação oficial](https://flask.palletsprojects.com/)
+- [SQLite – Documentação oficial](https://www.sqlite.org/docs.html)
+- [PostgreSQL – Documentação oficial](https://www.postgresql.org/docs/)
+- [Anthropic – Documentação](https://docs.anthropic.com/)
+- [Google Identity](https://developers.google.com/identity)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+- [Pandas](https://pandas.pydata.org/)
+- [NumPy](https://numpy.org/)
+- [Matplotlib](https://matplotlib.org/)
+- [Scikit-learn](https://scikit-learn.org/)
+- [Jupyter](https://jupyter.org/)
+- [Kaggle](https://www.kaggle.com/)
+- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
+- [Postman](https://www.postman.com/)
+- [Figma](https://www.figma.com/)
+- [WCAG 2.2 – W3C](https://www.w3.org/TR/WCAG22/)
+- [Render – Documentação](https://render.com/docs)
+- [Sebrae](https://sebrae.com.br/)
+- [Lei Geral de Proteção de Dados – Lei nº 13.709/2018](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
+
+---
+
+# 34. Considerações finais
+
+O Da Roça Inteligente – AgroEstoque representa a aplicação prática dos conhecimentos adquiridos ao longo do curso de Análise e Desenvolvimento de Sistemas, integrando desenvolvimento web, Inteligência Artificial, Big Data, Ciência de Dados e Design de Interação.
+
+O projeto permitiu desenvolver uma solução funcional direcionada a uma necessidade identificada na empresa parceira, demonstrando o potencial da tecnologia como ferramenta de apoio à gestão de estoque.
+
+A realização de testes, a documentação das etapas e a publicação da aplicação contribuíram para a consolidação do Produto Mínimo Viável.
+
+A versão apresentada constitui uma solução funcional, com possibilidades de aprimoramento e evolução conforme as necessidades da empresa e os resultados de futuras avaliações.
+
+---
+
+
+###  Da Roça Inteligente – AgroEstoque
+
+Tecnologia, Inteligência Artificial e inovação aplicadas à gestão de estoque.
+
+[Aplicação Online](https://sistema-agroestoque.onrender.com/) |
+[GitHub](https://github.com/pedroigor-instaplayer/sistema-agroestoque) |
+[Documentação](docs/) |
+[API REST](https://sistema-agroestoque.onrender.com/api-docs)
+
+Projeto Acadêmico – ADS | UNIBALSAS | 2026
+
+Desenvolvido pela equipe Da Roça Inteligente.
+
