@@ -1,5 +1,5 @@
 ﻿
-# 🌱 Da Roça Inteligente – AgroEstoque
+#  Da Roça Inteligente – AgroEstoque
 
 
 Projeto acadêmico desenvolvido no curso de Análise e Desenvolvimento de Sistemas do Centro Universitário de Balsas – UNIBALSAS, integrando conhecimentos de Programação para Web, Inteligência Artificial, Big Data e Ciência de Dados e Design de Interação.
@@ -64,7 +64,7 @@ Os usuários de demonstração permitem avaliar:
 - Recomendações de reposição.
 - Gerenciamento de usuários pelo administrador.
 
-> **Atenção:** essas credenciais são destinadas exclusivamente a ambientes de demonstração com dados fictícios. Não devem ser utilizadas em ambientes com dados reais da empresa. O acesso online depende da existência dessas contas no ambiente publicado.
+> Atenção:essas credenciais são destinadas exclusivamente a ambientes de demonstração com dados fictícios. Não devem ser utilizadas em ambientes com dados reais da empresa. O acesso online depende da existência dessas contas no ambiente publicado.
 
 ---
 
@@ -1260,8 +1260,6 @@ Tecnologia, Inteligência Artificial e inovação aplicadas à gestão de estoqu
 [Documentação](docs/) |
 [API REST](https://sistema-agroestoque.onrender.com/api-docs)
 
-Projeto Acadêmico – ADS | UNIBALSAS | 2026
 
-Desenvolvido pela equipe Da Roça Inteligente.
 
 
