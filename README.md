@@ -1,4 +1,4 @@
-
+﻿
 # 🌱 Da Roça Inteligente – AgroEstoque
 
 
@@ -954,7 +954,8 @@ sistema-agroestoque/
 │   ├── inteligencia-artificial/
 │   │   ├── TED01-Identificacao-do-Problema.pdf
 │   │   ├── TED02-Desenvolvimento-da-Interface.pdf
-│   │   └── TED03-Desenvolvimento-Parcial-do-MVP.pdf
+│   │   ├── TED03-Desenvolvimento-Parcial-do-MVP.pdf
+│   │   └── TED04-Entrega-do-MVP-Final.pdf
 │   │
 │   ├── programacao-web/
 │   │   ├── TED01-Diagnostico-e-Requisitos.pdf
@@ -1015,13 +1016,14 @@ As atividades contemplam a definição do problema, seleção do dataset, tratam
 
 # 26.2 Inteligência Artificial
 
-As atividades registram a evolução da solução, desde a identificação do problema até o desenvolvimento parcial do Produto Mínimo Viável.
+As atividades registram a evolução da solução, desde a identificação do problema até a entrega, validação e apresentação final do Produto Mínimo Viável (MVP).
 
 | Atividade | Descrição | Documento |
 |---|---|---|
 | TED 1 | Identificação do problema, modelagem da solução e definição do MVP. | [Visualizar PDF](docs/inteligencia-artificial/TED01-Identificacao-do-Problema.pdf) |
 | TED 2 | Desenvolvimento da interface da aplicação. | [Visualizar PDF](docs/inteligencia-artificial/TED02-Desenvolvimento-da-Interface.pdf) |
 | TED 3 | Desenvolvimento parcial do MVP. | [Visualizar PDF](docs/inteligencia-artificial/TED03-Desenvolvimento-Parcial-do-MVP.pdf) |
+| TED 4 | Entrega do MVP final, validação da solução e Pitch. | [Visualizar PDF](docs/inteligencia-artificial/TED04-Entrega-do-MVP-Final.pdf) |
 
 # 26.3 Programação para Web
 
@@ -1083,7 +1085,7 @@ Entre os principais resultados alcançados, destacam-se:
 |---|---:|
 | Disciplinas integradas | 4 |
 | Integrantes da equipe | 5 |
-| Documentos acadêmicos em PDF disponíveis | 10 |
+| Documentos acadêmicos em PDF disponíveis | 14 |
 | Testes automatizados aprovados | 121 |
 | Participantes dos testes de usabilidade | 4 |
 | Registros da base acadêmica | 73.100 |
@@ -1261,4 +1263,5 @@ Tecnologia, Inteligência Artificial e inovação aplicadas à gestão de estoqu
 Projeto Acadêmico – ADS | UNIBALSAS | 2026
 
 Desenvolvido pela equipe Da Roça Inteligente.
+
 
