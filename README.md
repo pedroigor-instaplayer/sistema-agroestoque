@@ -352,7 +352,10 @@ O experimento possui finalidade acadêmica e não está apresentado como modelo 
 # 10.6 Documentação e resultados
 
 - [Métricas da modelagem](docs/TED03_metricas.csv)
-- [TEDs consolidadas de Big Data](docs/big-data/TEDs-Big-Data.pdf)
+- [TED 01 - Definição do Problema](docs/big-data/TED01-Definicao-do-Problema.pdf)
+- [TED 02 - Limpeza e Análise Exploratória](docs/big-data/TED02-Limpeza-e-Analise-Exploratoria.pdf)
+- [TED 03 - Modelagem Preditiva e Machine Learning](docs/big-data/TED03-Modelagem-Preditiva.pdf)
+- [TED 04 - Integração dos Resultados, Ética, LGPD e Data Storytelling](docs/big-data/TED04-Integracao-dos-Resultados.pdf)
 - [Notebooks de análise](notebooks/)
 - [Diretório de dados](data/)
 
@@ -939,7 +942,10 @@ sistema-agroestoque/
 │   │   └── openapi.yaml
 │   │
 │   ├── big-data/
-│   │   └── TEDs-Big-Data.pdf
+│   │   ├── TED01-Definicao-do-Problema.pdf
+│   │   ├── TED02-Limpeza-e-Analise-Exploratoria.pdf
+│   │   ├── TED03-Modelagem-Preditiva.pdf
+│   │   └── TED04-Integracao-dos-Resultados.pdf
 │   │
 │   ├── design/
 │   │   ├── TED01-Prototipo.pdf
@@ -999,7 +1005,10 @@ As atividades contemplam a definição do problema, seleção do dataset, tratam
 
 | Documento | Acesso |
 |---|---|
-| TEDs consolidadas de Big Data e Ciência de Dados | [Visualizar PDF](docs/big-data/TEDs-Big-Data.pdf) |
+| TED 01 - Definição do Problema e Seleção do Dataset | [Visualizar PDF](docs/big-data/TED01-Definicao-do-Problema.pdf) |
+| TED 02 - Limpeza, Saneamento e Análise Exploratória | [Visualizar PDF](docs/big-data/TED02-Limpeza-e-Analise-Exploratoria.pdf) |
+| TED 03 - Modelagem Preditiva e Machine Learning | [Visualizar PDF](docs/big-data/TED03-Modelagem-Preditiva.pdf) |
+| TED 04 - Integração dos Resultados, Ética, LGPD e Data Storytelling | [Visualizar PDF](docs/big-data/TED04-Integracao-dos-Resultados.pdf) |
 | Métricas da modelagem | [Visualizar CSV](docs/TED03_metricas.csv) |
 | Distribuição dos erros | [Visualizar gráfico](docs/TED03_distribuicao_erros.png) |
 | Valores reais e previstos | [Visualizar gráfico](docs/TED03_real_vs_previsto.png) |
